@@ -1,5 +1,7 @@
 cmake_minimum_required(VERSION 3.8)
 project(pid_controller)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
   add_compile_options(-Wall -Wextra -Wpedantic)
@@ -10,18 +12,28 @@ find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(nav_msgs REQUIRED)
+find_package(sensor_msgs REQUIRED)
 
 # ===== Compilation du nœud PID Rotation =====
 add_executable(pid_rotation src/pid_rotation.cpp)
-
 ament_target_dependencies(pid_rotation
   rclcpp
   geometry_msgs
   nav_msgs
 )
 
+# ===== Compilation de mon nouveau nœud PID Navigation =====
+add_executable(pid_navigation src/pid_navigation.cpp)
+ament_target_dependencies(pid_navigation
+  rclcpp
+  geometry_msgs
+  nav_msgs
+  sensor_msgs
+)
+
 install(TARGETS
   pid_rotation
+  pid_navigation
   DESTINATION lib/${PROJECT_NAME}
 )
 
