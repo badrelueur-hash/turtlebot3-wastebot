@@ -35,7 +35,12 @@ ament_target_dependencies(pid_navigation
 add_executable(trajectory_tracking src/trajectory_tracking.cpp)
 ament_target_dependencies(trajectory_tracking rclcpp geometry_msgs nav_msgs sensor_msgs)
 
+# Navigation autonome avec LiDAR
+add_executable(obstacle_avoidance src/obstacle_avoidance.cpp)
+ament_target_dependencies(obstacle_avoidance rclcpp geometry_msgs sensor_msgs)
+
 install(TARGETS
+  obstacle_avoidance
   trajectory_tracking
   pid_rotation
   pid_navigation
