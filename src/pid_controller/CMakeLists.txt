@@ -31,7 +31,12 @@ ament_target_dependencies(pid_navigation
   sensor_msgs
 )
 
+# Suivi de trajectoire non lineaire
+add_executable(trajectory_tracking src/trajectory_tracking.cpp)
+ament_target_dependencies(trajectory_tracking rclcpp geometry_msgs nav_msgs sensor_msgs)
+
 install(TARGETS
+  trajectory_tracking
   pid_rotation
   pid_navigation
   DESTINATION lib/${PROJECT_NAME}
